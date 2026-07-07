@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEMOLINA - Artisan Bakery & Patisserie | Athina</title>
+  <meta name="description" content="SEMOLINA Αρτοποιείο - Ζαχαροπλαστείο. Traditional Greek bakery in Giannari 22, Athina 104 45. Fresh bread, pies, tsoureki, coffee & more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FDF8F0;
+      --warm-white: #FFFEF9;
+      --gold: #C9A96E;
+      --dark-brown: #3D2B1F;
+      --medium-brown: #6B4E3D;
+      --light-brown: #A68B6C;
+      --accent: #D4A574;
+      --text: #2C1810;
+      --text-light: #6B5B4F;
+      --success: #4A7C59;
+      --shadow: rgba(61, 43, 31, 0.08);
+      --shadow-hover: rgba(61, 43, 31, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      background: rgba(253, 248, 240, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--dark-brown);
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--medium-brown);
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--dark-brown);
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--cream) 0%, #F5EDE0 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 5% 4rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -20%;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(201,169,110,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      line-height: 1.1;
+      color: var(--dark-brown);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text h1 .highlight {
+      color: var(--gold);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-text h1 .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 5px; left: 0;
+      width: 100%; height: 12px;
+      background: rgba(201, 169, 110, 0.3);
+      z-index: -1;
+      border-radius: 4px;
+    }
+
+    .hero-text .subtitle {
+      font-size: 1.3rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat { text-align: center; }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--dark-brown);
+      color: var(--cream);
+      box-shadow: 0 4px 15px rgba(61, 43, 31, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--medium-brown);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(61, 43, 31, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dark-brown);
+      border-color: var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--warm-white);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-image-container {
+      position: relative;
+      width: 450px;
+      height: 450px;
+    }
+
+    .hero-image {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 8px solid var(--warm-white);
+      box-shadow: 0 20px 60px var(--shadow-hover);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .floating-badge {
+      position: absolute;
+      background: var(--warm-white);
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .floating-badge.badge-1 {
+      top: 10%; right: -10%;
+      animation-delay: 0.5s;
+    }
+
+    .floating-badge.badge-2 {
+      bottom: 15%; left: -10%;
+      animation-delay: 1s;
+    }
+
+    .badge-icon {
+      width: 40px; height: 40px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .badge-text {
+      font-weight: 700;
+      color: var(--dark-brown);
+      font-size: 0.9rem;
+    }
+
+    .badge-sub {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    .info-bar {
+      background: var(--dark-brown);
+      color: var(--cream);
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 10;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .info-item a {
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .info-item a:hover { color: var(--gold); }
+
+    section {
+      padding: 6rem 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--dark-brown);
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+
+    .reviews-section {
+      background: linear-gradient(to bottom, var(--cream), var(--warm-white));
+    }
+
+    .reviews-container {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .rating-summary {
+      background: var(--warm-white);
+      padding: 3rem 2rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px var(--shadow);
+      text-align: center;
+      position: sticky;
+      top: 100px;
+    }
+
+    .big-rating {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin: 1rem 0;
+      letter-spacing: 4px;
+    }
+
+    .review-count {
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    .rating-bars {
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .rating-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: #E8E0D5;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+
+    .reviews-scroll {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-height: 800px;
+      overflow-y: auto;
+      padding-right: 1rem;
+    }
+
+    .reviews-scroll::-webkit-scrollbar { width: 6px; }
+    .reviews-scroll::-webkit-scrollbar-track { background: transparent; }
+    .reviews-scroll::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    .review-card {
+      background: var(--warm-white);
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: all 0.3s;
+      border-left: 4px solid transparent;
+    }
+
+    .review-card:hover {
+      transform: translateX(5px);
+      border-left-color: var(--gold);
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 0.75rem;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      color: var(--dark-brown);
+      font-size: 0.95rem;
+    }
+
+    .review-date {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    .review-rating {
+      color: var(--gold);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .review-text {
+      color: var(--text);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .review-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      background: rgba(201, 169, 110, 0.1);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+    }
+
+    .contact-section {
+      background: var(--dark-brown);
+      color: var(--cream);
+      border-radius: 30px;
+      padding: 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,169,110,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .contact-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info p {
+      color: rgba(253, 248, 240, 0.8);
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 50px; height: 50px;
+      background: rgba(201, 169, 110, 0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--gold);
+    }
+
+    .contact-text h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-text p, .contact-text a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+
+    .contact-text a:hover { color: var(--gold); }
+
+    .map-container {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(201, 169, 110, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-placeholder {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .map-placeholder span {
+      font-size: 4rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .map-btn {
+      margin-top: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: var(--dark-brown);
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s;
+    }
+
+    .map-btn:hover {
+      background: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: var(--dark-brown);
+      color: var(--cream);
+      padding: 3rem 5%;
+      text-align: center;
+      border-top: 1px solid rgba(201, 169, 110, 0.2);
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-tagline {
+      color: rgba(253, 248, 240, 0.6);
+      margin-bottom: 2rem;
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(201, 169, 110, 0.2);
+      color: rgba(253, 248, 240, 0.5);
+      font-size: 0.9rem;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 968px) {
+      .hero-content { grid-template-columns: 1fr; text-align: center; }
+      .hero-text h1 { font-size: 3rem; }
+      .hero-stats { justify-content: center; }
+      .cta-group { justify-content: center; }
+      .hero-visual { order: -1; }
+      .hero-image-container { width: 300px; height: 300px; }
+      .reviews-container { grid-template-columns: 1fr; }
+      .rating-summary { position: static; }
+      .contact-section { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-text h1 { font-size: 2.2rem; }
+      .section-header h2 { font-size: 2rem; }
+      .contact-section { padding: 2rem; }
+      .info-bar { gap: 1rem; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="logo">SEMOLINA<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="mobile-menu-btn" onclick="toggleMenu()">&#9776;</button>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>Artisan <span class="highlight">Bakery</span> & Patisserie</h1>
+      <p class="subtitle">Traditional Greek flavors baked with love in the heart of Athens</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">4.8</div>
+          <div class="stat-label">Rating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">48+</div>
+          <div class="stat-label">Reviews</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">1.7km</div>
+          <div class="stat-label">From Center</div>
+        </div>
+      </div>
+      <div class="cta-group">
+        <a href="#reviews" class="btn btn-primary">Read Reviews</a>
+        <a href="tel:2108319805" class="btn btn-outline">Call Us</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-image-container">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=600&fit=crop" alt="SEMOLINA Bakery Fresh Bread" class="hero-image">
+        <div class="floating-badge badge-1">
+          <div class="badge-icon">&#11088;</div>
+          <div>
+            <div class="badge-text">4.8/5</div>
+            <div class="badge-sub">Google Reviews</div>
+          </div>
+        </div>
+        <div class="floating-badge badge-2">
+          <div class="badge-icon">&#128336;</div>
+          <div>
+            <div class="badge-text">Open Now</div>
+            <div class="badge-sub">Closes 8:30 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="info-bar">
+  <div class="info-item">
+    <span>&#128205;</span>
+    <span>Giannari 22, Athina 104 45</span>
+  </div>
+  <div class="info-item">
+    <span>&#128222;</span>
+    <a href="tel:2108319805">21 0831 9805</a>
+  </div>
+  <div class="info-item">
+    <span>&#128336;</span>
+    <span>Open &middot; Closes 8:30 PM</span>
+  </div>
+  <div class="info-item">
+    <span>&#128694;</span>
+    <span>1.7 km away</span>
+  </div>
+</div>
+
+<section id="reviews" class="reviews-section fade-in">
+  <div class="section-header">
+    <h2>What Our Customers Say</h2>
+    <div class="divider"></div>
+    <p>Real reviews from our beloved neighborhood</p>
+  </div>
+  <div class="reviews-container">
+    <div class="rating-summary">
+      <div class="big-rating">4.8</div>
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="review-count">Based on 48+ Google Reviews</div>
+      <div class="rating-bars">
+        <div class="rating-bar">
+          <span>5&#9733;</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 92%"></div></div>
+          <span>92%</span>
+        </div>
+        <div class="rating-bar">
+          <span>4&#9733;</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 4%"></div></div>
+          <span>4%</span>
+        </div>
+        <div class="rating-bar">
+          <span>3&#9733;</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 0%"></div></div>
+          <span>0%</span>
+        </div>
+        <div class="rating-bar">
+          <span>2&#9733;</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 2%"></div></div>
+          <span>2%</span>
+        </div>
+        <div class="rating-bar">
+          <span>1&#9733;</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 2%"></div></div>
+          <span>2%</span>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-scroll">
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">Yahya Darwish</span>
+          <span class="review-date">1 year ago</span>
+        </div>
+        <div class="review-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&ldquo;I have been drinking coffee from this shop more than a year they are the best and super friendly&rdquo;</p>
+        <span class="review-source">&#11088; Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">Magneto Fitroudi</span>
+          <span class="review-date">5 months ago</span>
+        </div>
+        <div class="review-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&ldquo;Perhaps the most helpful and kind lady I have ever met. I asked for leftover bread to feed the ducks with the kids...&rdquo;</p>
+        <span class="review-source">&#11088; Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">Johnnie Davies</span>
+          <span class="review-date">1 year ago</span>
+        </div>
+        <div class="review-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&ldquo;Wonderful service and excellent products. The coffee is amazing and the cheese pie is the best I have ever tried.&rdquo;</p>
+        <span class="review-source">&#11088; Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">&Beta;&Alpha;&Sigma;&Iota;&Lambda;&Iota;&Kappa;&Eta; &Pi;&Lambda;&Iota;&Alpha;&Tau;&Sigma;&Iota;&Kappa;&Alpha;</span>
+          <span class="review-date">1 year ago</span>
+        </div>
+        <div class="review-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&ldquo;The best bakery in the neighborhood! Spotlessly clean with nice fresh products! And everyone is very kind!&rdquo;</p>
+        <span class="review-source">&#11088; Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">Katherine Brilaki</span>
+          <span class="review-date">1 year ago</span>
+        </div>
+        <div class="review-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&ldquo;The best tsoureki and Easter koulouria I have ever bought!!! Very clean space, great variety in sweets and savory...&rdquo;</p>
+        <span class="review-source">&#11088; Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">Anthi Karvela</span>
+          <span class="review-date">1 year ago</span>
+        </div>
+        <div class="review-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&ldquo;Finally a bakery of this category in our neighborhood. On one hand the spotlessly clean space, the smiling and polite staff...&rdquo;</p>
+        <span class="review-source">&#11088; Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">Kostas Prt</span>
+          <span class="review-date">2 years ago</span>
+        </div>
+        <div class="review-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&ldquo;Beyond the impeccable service, I would say it's one of the best bakeries I have shopped at. Pure ingredients, incredible flavors...&rdquo;</p>
+        <span class="review-source">&#11088; Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">&Theta;&epsilon;&#972;&delta;&omega;&rho;&omicron;&sigmaf; &Alpha;&nu;&delta;&rho;&#972;&nu;&iota;&kappa;&omicron;&sigmaf;</span>
+          <span class="review-date">2 years ago</span>
+        </div>
+        <div class="review-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&ldquo;It is the best bakery in the neighborhood. I visit it daily. The staff is very polite and serves you every time with a smile...&rdquo;</p>
+        <span class="review-source">&#11088; Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">&Delta;&eta;&mu;&#942;&tau;&rho;&eta;&sigmaf; &Tau;&sigma;&omicron;&#973;&pi;&rho;&omicron;&sigmaf;</span>
+          <span class="review-date">1 year ago</span>
+        </div>
+        <div class="review-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&ldquo;The best bakery in town! Galatsi-Patisia-Kipseli!!&rdquo;</p>
+        <span class="review-source">&#11088; Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">&Pi;&alpha;&nu;&tau;&epsilon;&lambda;&eta;&sigmaf; &Sigma;&alpha;&rho;&rho;&eta;&sigmaf;</span>
+          <span class="review-date">1 year ago</span>
+        </div>
+        <div class="review-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&ldquo;The best bread &#127838;. Perfect sourdough bread.&rdquo;</p>
+        <span class="review-source">&#11088; Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">Mary Koutsikopoulou</span>
+          <span class="review-date">1 year ago</span>
+        </div>
+        <div class="review-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&ldquo;Perfect coffee, great variety in savory and sweet products and perfect service! &#9996;&#65039;&#9996;&#65039;&rdquo;</p>
+        <span class="review-source">&#11088; Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">&Kappa;&#941;&lambda;&lambda;&upsilon; &Pi;</span>
+          <span class="review-date">1 year ago</span>
+        </div>
+        <div class="review-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&ldquo;Very nice mustokouloura and raisin bread, also filling and light meat pie. Very good service...&rdquo;</p>
+        <span class="review-source">&#11088; Google Review</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="fade-in">
+  <div class="contact-section">
+    <div class="contact-info">
+      <h2>Visit Us Today</h2>
+      <p>Experience the warmth of traditional Greek baking. We're waiting to serve you with a smile.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">&#128205;</div>
+          <div class="contact-text">
+            <h4>Address</h4>
+            <p>Giannari 22, Athina 104 45, Greece</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#128222;</div>
+          <div class="contact-text">
+            <h4>Phone</h4>
+            <a href="tel:2108319805">21 0831 9805</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#128336;</div>
+          <div class="contact-text">
+            <h4>Hours</h4>
+            <p>Open Now &middot; Closes 8:30 PM</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#128694;</div>
+          <div class="contact-text">
+            <h4>Distance</h4>
+            <p>1.7 km from city center</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-container">
+      <div class="map-placeholder">
+        <span>&#128506;&#65039;</span>
+        <h3 style="margin: 1rem 0; color: var(--cream);">Find Us on the Map</h3>
+        <p style="color: rgba(253,248,240,0.7); margin-bottom: 1.5rem;">Giannari 22, Athina 104 45</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=SEMOLINA+%CE%91%CE%A1%CE%A4%CE%9F%CE%A0%CE%9F%CE%99%CE%95%CE%99%CE%9F+Giannari+22+Athina+104+45" target="_blank" class="map-btn">
+          <span>&#128205;</span> Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">SEMOLINA</div>
+  <p class="footer-tagline">&Alpha;&rho;&tau;&omicron;&pi;&omicron;&iota;&epsilon;&#943;&omicron; - &Zeta;&alpha;&chi;&alpha;&rho;&omicron;&pi;&lambda;&alpha;&sigma;&tau;&epsilon;&#943;&omicron; &middot; Traditional Greek Bakery</p>
+  <div class="footer-bottom">
+    <p>&copy; 2026 SEMOLINA Bakery. All rights reserved. | Giannari 22, Athina 104 45</p>
+  </div>
+</footer>
+
+<script>
+  const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    const currentScroll = window.pageYOffset;
+    if (currentScroll > 100) {
+      navbar.style.boxShadow = '0 2px 20px rgba(61,43,31,0.1)';
+    } else {
+      navbar.style.boxShadow = 'none';
+    }
+    lastScroll = currentScroll;
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  function toggleMenu() {
+    const nav = document.querySelector('.nav-links');
+    if (nav.style.display === 'flex') {
+      nav.style.display = 'none';
+    } else {
+      nav.style.display = 'flex';
+      nav.style.position = 'absolute';
+      nav.style.top = '100%';
+      nav.style.left = '0';
+      nav.style.right = '0';
+      nav.style.flexDirection = 'column';
+      nav.style.background = 'rgba(253,248,240,0.98)';
+      nav.style.padding = '2rem';
+      nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+      nav.style.gap = '1.5rem';
+    }
+  }
+
+  const ratingObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.bar-fill').forEach(bar => {
+          const width = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => { bar.style.width = width; }, 100);
+        });
+        ratingObserver.unobserve(entry.target);
+      }
+    });
+  });
+
+  const ratingSection = document.querySelector('.rating-summary');
+  if (ratingSection) ratingObserver.observe(ratingSection);
+</script>
+
+</body>
+</html>
